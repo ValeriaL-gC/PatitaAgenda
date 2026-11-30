@@ -24,12 +24,16 @@ npm run build
 `npm install` crea `package-lock.json` cuando no existe. Inclúyelo en el commit inicial para que el equipo conserve la misma resolución de dependencias.
 
 ### Completar por el equipo
-- Nombre del sistema:
-- Integrantes:
-- Problema que resuelve:
-- Usuarios/interesados:
-- Alcance inicial:
-- Restricciones conocidas:
+- Nombre del sistema: PatitaAgenda
+- Integrantes: Valeria García Cajas, Shamir Delgado García y Abigail Bailón García 
+- Problema que resuelve: Busca solucionar las dificultades que se presentan al gestionar las citas veterinarias de manera manual, como la duplicación de reservas, los problemas para consultar horarios disponibles y la falta de organización en la agenda. 
+- Usuarios/interesados: propietarios de mascotas, personal veterinario, administrador y dueño de la veterinaria. 
+- Alcance inicial: Se permitirá registrar propietarios y sus mascotas, consultar los servicios veterinarios disponibles, visualizar horarios y gestionar reservas de citas, también se permitirá al personal administar agendar y registrar las atenciones realizadas. Se incluirá la administración de servicios, precios y horarios, así como la consulta de reportes de atenciones y costos. 
+- Restricciones conocidas: 
+        1.- El sistema estará destinado inicialmente para un solo consultorio veterinario. 
+        2.- Está permitido la atención de mascotas dosméticas y exótiocos. 
+        3.- Se contará con un solo veterinario para la atención de las citas. 
+        
 - Preguntas por investigar:
 
 ### Estructura inicial
