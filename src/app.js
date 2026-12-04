@@ -4,8 +4,8 @@ import { resolve } from 'node:path';
 import { CrearReservacionService } from './application/CrearReservacionService.js';
 import { ListarReservacionesService } from './application/ListarReservacionesService.js';
 import { MongoDBReservacionRepository } from './persistence/MongoDBReservacionRepository.js';
-import { ReservacionController } from './presentation/controllers/reservacionController.js';
-import { createReservacionRoutes } from './presentation/routes/reservacionRoutes.js';
+import { ReservacionController } from './presentation/reservacionController.js';
+import { createReservacionRoutes } from './presentation/reservacionRoutes.js';
 
 export function createApp(db) {
     const app = express();

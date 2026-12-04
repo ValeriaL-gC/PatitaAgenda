@@ -1,4 +1,4 @@
-import { InvalidReservacionError } from '../../application/CrearReservacionService.js';
+import { InvalidReservacionError } from '../application/CrearReservacionService.js';
 
 export class ReservacionController {
     constructor(crearReservacion, listarReservaciones) {
