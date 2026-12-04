@@ -1,4 +1,4 @@
-export class listarReservacionesService {
+export class ListarReservacionesService {
     constructor(reservaciones) {
         this.reservaciones = reservaciones;
     }

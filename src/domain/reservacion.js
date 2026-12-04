@@ -8,6 +8,7 @@
 * @property {string} duenio_id
 * @property {string} mascota_id
 * @property {string} servicio_id
+* @property {string} veterinario_id
 * @property {Date} inicio_reserva
 * @property {Date} fin_reserva
 * @property {string} estado
@@ -17,6 +18,7 @@
 * @property {unknown} duenio_id
 * @property {unknown} mascota_id
 * @property {unknown} servicio_id
+* @property {unknown} veterinario_id
 * @property {unknown} inicio_reserva
 * @property {unknown} fin_reserva
 */
