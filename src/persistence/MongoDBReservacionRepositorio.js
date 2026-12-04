@@ -41,7 +41,7 @@ export class MongoDBReservacionRepository {
     }
 
     //reglas: si la mascota ya tiene una cita en ese mismo horario
-    async existeTraslapeMascota(mascota_id, inico_reserva, fin_reserva) {
+    async existeTraslapeMascota(mascota_id, inicio_reserva, fin_reserva) {
         const count = await this.collection.countDocuments({
             mascota_id, 
             estado: {$ne: 'CANCELADA' }, 
