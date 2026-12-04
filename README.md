@@ -3,7 +3,7 @@
 ## Semana 1: contexto y entorno base
 
 ### Propósito
-Este repositorio comienza como una aplicación mínima en TypeScript. Durante el semestre evolucionará por etapas: drivers, monolito en capas, modularidad, arquitectura hexagonal, gobernanza, contenedores, servicios, eventos y resiliencia.
+Este repositorio comienza como una aplicación mínima en Javascript. Durante el semestre evolucionará por etapas: drivers, monolito en capas, modularidad, arquitectura hexagonal, gobernanza, contenedores, servicios, eventos y resiliencia.
 
 ### Requisitos
 - Node.js LTS
@@ -30,11 +30,19 @@ npm run build
 - Usuarios/interesados: propietarios de mascotas, personal veterinario, administrador y dueño de la veterinaria. 
 - Alcance inicial: Se permitirá registrar propietarios y sus mascotas, consultar los servicios veterinarios disponibles, visualizar horarios y gestionar reservas de citas, también se permitirá al personal administar agendar y registrar las atenciones realizadas. Se incluirá la administración de servicios, precios y horarios, así como la consulta de reportes de atenciones y costos. 
 - Restricciones conocidas: 
-        1.- El sistema estará destinado inicialmente para un solo consultorio veterinario. 
-        2.- Está permitido la atención de mascotas dosméticas y exótiocos. 
-        3.- Se contará con un solo veterinario para la atención de las citas. 
+        .- El sistema estará destinado inicialmente para un solo consultorio veterinario. 
+        .- Está permitido la atención de mascotas dosméticas y exótiocos. 
+        .- Se contará con un solo veterinario para la atención de las citas. 
+        .- Las acciones administrativas estarán disponibles únicamente para usuarios que esten autorizados. 
+        .- Las reservas deberán respetar los horarios y la disponibilidad configurada. 
         
-- Preguntas por investigar:
+- Preguntas por investigar: 
+        .- ¿Qué información será necesaria para registrar a los propietarios y sus mascotas?
+        .- ¿Cómo se determinará la disponibilidad de los horarios para las reservas?
+        .- ¿Cómo se evitarán las reservas duplicadas cuando varios usuarios intenten reservar al mismo tiempo?
+        .- ¿Qué permisos tendrá cada tipo de usuario?
+        .- ¿Qué información deberán contener los reportes de atenciones y costos?
+        .- ¿Cómo se gestionarán las modificaciones y cancelaciones de citas?
 
 ### Estructura inicial
 ```text

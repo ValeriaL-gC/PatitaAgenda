@@ -1,7 +1,7 @@
 # Bitácora del proyecto
 
 ## Semana 1 — Inicio
-- Fecha:
+- Fecha: 
 - Integrantes presentes:
 - Actividad realizada:
 - Decisiones tomadas:
