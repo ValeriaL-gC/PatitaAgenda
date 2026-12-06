@@ -1,5 +1,5 @@
 
-# PatitaAgenda v2 — Backend
+# PatitaAgenda — Backend
 
 Sistema de reservas y gestión de turnos para una veterinaria.
 
@@ -478,7 +478,7 @@ mongodb://127.0.0.1:27017
 
 Base de datos:
 
-patitaagenda_v2
+patitaagenda
 
 Colecciones:
 
