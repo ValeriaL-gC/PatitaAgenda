@@ -1,0 +1,19 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# Archivos privados de Google OAuth
+client_secret*.json
+credentials.json
+token.json
+
+# Registros temporales
+*.log
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db

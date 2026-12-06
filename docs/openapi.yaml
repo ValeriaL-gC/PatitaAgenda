@@ -1,0 +1,1050 @@
+openapi: 3.0.3
+info:
+  title: PatitaAgenda API
+  version: 2.0.0
+  description: |-
+    API local. Monolito por capas. Fechas de agenda en Ecuador UTC-05.
+    Duraciones en bloques de 15 minutos.
+
+    Autenticación: JWT HS256 (cabecera `Authorization: Bearer <token>`), emitido por `POST /api/auth/login`
+    con vigencia de 8 horas. Roles: cliente, personal, administrador y propietario.
+    Un token con otro rol se rechaza con 401. La autorización por rol y por propiedad del recurso
+    la aplican los servicios de la capa de aplicación (403).
+
+    Limitaciones: el token no se puede revocar antes de caducar y el rol viaja dentro del token
+    (no se vuelve a consultar en la base de datos); no hay límite de intentos de inicio de sesión;
+    las cuentas del seed usan una contraseña fija y pública (solo para demostración).
+servers:
+- url: http://localhost:3000
+security:
+- bearerAuth: []
+paths:
+  /health:
+    get:
+      summary: Estado de API y MongoDB
+      description: 'Roles: Público'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: &id001
+                    type: string
+                  mongo: *id001
+        '503':
+          description: Base de datos desconectada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: no disponible
+                  mongo:
+                    type: string
+                    example: desconectado
+      security: []
+  /api/auth/registro:
+    post:
+      summary: CU-06 Registro de cliente
+      description: 'Roles: Público'
+      responses:
+        '201':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: &id002
+                    type: string
+                    pattern: ^[a-fA-F0-9]{24}$
+                  email: *id001
+                  rol: *id001
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: El correo ya está registrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombre: *id001
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+              required:
+              - nombre
+              - email
+              - password
+  /api/auth/login:
+    post:
+      summary: CU-06 Inicio de sesión
+      description: 'Roles: Público'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: *id002
+                  token: *id001
+                  rol: *id001
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credenciales inválidas (mismo mensaje si el correo no existe)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: *id001
+                password: *id001
+              required:
+              - email
+              - password
+  /api/mascotas:
+    post:
+      summary: CU-07 Registrar mascota
+      description: 'Roles: Cliente'
+      responses:
+        '201':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mascota'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombre: *id001
+                especie: *id001
+              required:
+              - nombre
+              - especie
+    get:
+      summary: CU-07 Mis mascotas
+      description: 'Roles: Cliente'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Mascota'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/servicios:
+    get:
+      summary: CU-08 Catálogo (administrador incluye inactivos)
+      description: 'Roles: Cualquier usuario autenticado'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Servicio'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: CU-04 Crear servicio
+      description: 'Roles: Administrador'
+      responses:
+        '201':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Servicio'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: &id003
+                nombre: *id001
+                precio: &id007
+                  type: number
+                  minimum: 0
+                  maximum: 100000
+                duracion: &id008
+                  type: integer
+                  minimum: 15
+                  maximum: 480
+                  multipleOf: 15
+                activo: &id009
+                  type: boolean
+              required:
+              - nombre
+              - precio
+              - duracion
+  /api/servicios/{id}:
+    patch:
+      summary: CU-04 Actualizar servicio
+      description: 'Roles: Administrador'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Servicio'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Registro inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflicto de negocio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id002
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: *id003
+  /api/veterinarios:
+    get:
+      summary: CU-08 Veterinarios
+      description: 'Roles: Cualquier usuario autenticado'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: *id002
+                    nombre: *id001
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/horarios:
+    get:
+      summary: CU-04 Consultar horarios
+      description: 'Roles: Administrador / Personal (propios)'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Horario'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: CU-04 Crear horario
+      description: 'Roles: Administrador'
+      responses:
+        '201':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Horario'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Registro inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflicto de negocio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: &id005
+                veterinario: *id002
+                inicio: &id004
+                  type: string
+                  format: date-time
+                fin: *id004
+              required:
+              - veterinario
+              - inicio
+              - fin
+  /api/horarios/{id}:
+    patch:
+      summary: CU-04 Modificar horario
+      description: 'Roles: Administrador'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Horario'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Registro inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflicto de negocio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id002
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: *id005
+  /api/disponibilidad:
+    get:
+      summary: CU-08 Disponibilidad
+      description: 'Roles: Cliente'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    veterinario: *id002
+                    inicio: *id004
+                    fin: *id004
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Registro inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflicto de negocio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: fecha
+        in: query
+        required: true
+        schema: &id006
+          type: string
+          format: date
+      - name: servicio
+        in: query
+        required: true
+        schema: *id002
+      - name: mascota
+        in: query
+        required: false
+        schema: *id002
+  /api/citas:
+    post:
+      summary: CU-01 Reservar
+      description: 'Roles: Cliente'
+      responses:
+        '201':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cita'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Registro inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflicto de negocio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mascota: *id002
+                servicio: *id002
+                veterinario: *id002
+                inicio: *id004
+              required:
+              - mascota
+              - servicio
+              - veterinario
+              - inicio
+    get:
+      summary: CU-03 Agenda / CU-02 Mis citas
+      description: 'Roles: Cliente (propias), Personal (asignadas), Administrador'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Cita'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: fecha
+        in: query
+        required: false
+        schema: *id006
+      - name: veterinario
+        in: query
+        required: false
+        schema: *id002
+  /api/citas/{id}:
+    patch:
+      summary: CU-02 Reprogramar
+      description: 'Roles: Cliente'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cita'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Registro inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflicto de negocio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id002
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                inicio: *id004
+                veterinario: *id002
+              required:
+              - inicio
+  /api/citas/{id}/cancelar:
+    patch:
+      summary: CU-02 Cancelar
+      description: 'Roles: Cliente'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cita'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Registro inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflicto de negocio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id002
+  /api/citas/{id}/atender:
+    patch:
+      summary: CU-03 Atender
+      description: 'Roles: Personal asignado'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cita'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Registro inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflicto de negocio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id002
+  /api/reportes:
+    get:
+      summary: CU-05 Reportes
+      description: 'Roles: Propietario'
+      responses:
+        '200':
+          description: Operación correcta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reporte'
+        '400':
+          description: Datos inválidos, identificador mal formado o JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Token ausente, mal formado, caducado, con firma o emisor inválidos, o con un rol distinto de cliente, personal, administrador o propietario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rol no autorizado para la operación o recurso que pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: desde
+        in: query
+        required: false
+        schema: *id006
+      - name: hasta
+        in: query
+        required: false
+        schema: *id006
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Cita:
+      type: object
+      properties:
+        _id: *id002
+        cliente: *id002
+        mascota: *id002
+        servicio: *id002
+        veterinario: *id002
+        nombreServicio: *id001
+        inicio: *id004
+        fin: *id004
+        precio: *id007
+        estado:
+          type: string
+          enum:
+          - pendiente
+          - atendida
+          - cancelada
+        atendidaEn: *id004
+      required:
+      - _id
+      - estado
+      - inicio
+      - fin
+      - precio
+    Servicio:
+      type: object
+      properties:
+        _id: *id002
+        nombre: *id001
+        precio: *id007
+        duracion: *id008
+        activo: *id009
+    Horario:
+      type: object
+      properties:
+        _id: *id002
+        veterinario: *id002
+        inicio: *id004
+        fin: *id004
+    Mascota:
+      type: object
+      properties:
+        _id: *id002
+        cliente: *id002
+        nombre: *id001
+        especie: *id001
+    Reporte:
+      type: object
+      properties:
+        totalAtendidas:
+          type: integer
+        totalCostos: *id007
+        moneda:
+          type: string
+          enum:
+          - USD
+        porServicio:
+          type: array
+          items:
+            type: object
+            properties:
+              servicio: *id002
+              nombre: *id001
+              cantidad:
+                type: integer
+              totalCostos: *id007
+        citas:
+          type: array
+          items:
+            type: object
+            properties:
+              id: *id002
+              servicio: *id002
+              nombreServicio: *id001
+              inicio: *id004
+              precio: *id007
+              estado: *id001
+    Error:
+      type: object
+      properties:
+        error: *id001
+      required:
+      - error

@@ -1,0 +1,159 @@
+
+> patitaagenda@2.0.0 test
+> node --test tests/domain.test.js tests/application.test.js tests/api.test.js
+
+TAP version 13
+# Subtest: health responde ok y la ruta inexistente responde 404
+ok 1 - health responde ok y la ruta inexistente responde 404
+  ---
+  duration_ms: 102.985837
+  type: 'test'
+  ...
+# Subtest: flujo CU-04 → CU-01 → CU-02 → CU-03 → reporte por HTTP
+ok 2 - flujo CU-04 → CU-01 → CU-02 → CU-03 → reporte por HTTP
+  ---
+  duration_ms: 194.105168
+  type: 'test'
+  ...
+# 401 /api/mascotas Token inválido o ausente
+# 401 /api/mascotas Token inválido o ausente
+# 401 /api/auth/login Credenciales inválidas
+# 403 /api/servicios Acceso denegado
+# 403 /api/reportes Acceso denegado
+# Subtest: errores HTTP: 401, 403, 400 y JSON inválido
+ok 3 - errores HTTP: 401, 403, 400 y JSON inválido
+  ---
+  duration_ms: 157.157912
+  type: 'test'
+  ...
+# Subtest: el contrato docs/openapi.yaml coincide con las rutas registradas
+ok 4 - el contrato docs/openapi.yaml coincide con las rutas registradas
+  ---
+  duration_ms: 7.720732
+  type: 'test'
+  ...
+# Subtest: registro no permite elegir rol administrador; login válido
+ok 5 - registro no permite elegir rol administrador; login válido
+  ---
+  duration_ms: 200.901878
+  type: 'test'
+  ...
+# Subtest: reserva válida y disponibilidad actualizada por bloques
+ok 6 - reserva válida y disponibilidad actualizada por bloques
+  ---
+  duration_ms: 21.2056
+  type: 'test'
+  ...
+# Subtest: 20 solicitudes concurrentes: exactamente una aceptada en memoria
+ok 7 - 20 solicitudes concurrentes: exactamente una aceptada en memoria
+  ---
+  duration_ms: 7.252038
+  type: 'test'
+  ...
+# Subtest: solapamiento veterinario aunque sean diferentes mascotas
+ok 8 - solapamiento veterinario aunque sean diferentes mascotas
+  ---
+  duration_ms: 5.846791
+  type: 'test'
+  ...
+# Subtest: solapamiento mascota aunque sea distinto veterinario
+ok 9 - solapamiento mascota aunque sea distinto veterinario
+  ---
+  duration_ms: 4.04978
+  type: 'test'
+  ...
+# Subtest: modificar libera turno anterior y cancelar libera el nuevo
+ok 10 - modificar libera turno anterior y cancelar libera el nuevo
+  ---
+  duration_ms: 6.488726
+  type: 'test'
+  ...
+# Subtest: acceso horizontal: otro cliente no reserva mascota ajena, consulta disponibilidad ajena ni cambia cita
+ok 11 - acceso horizontal: otro cliente no reserva mascota ajena, consulta disponibilidad ajena ni cambia cita
+  ---
+  duration_ms: 7.761252
+  type: 'test'
+  ...
+# Subtest: roles: cliente/personal no configuran ni consultan reportes; propietario no atiende
+ok 12 - roles: cliente/personal no configuran ni consultan reportes; propietario no atiende
+  ---
+  duration_ms: 4.013431
+  type: 'test'
+  ...
+# Subtest: agenda restringida, atención futura bloqueada, atendida inmutable, precio histórico y reporte
+ok 13 - agenda restringida, atención futura bloqueada, atendida inmutable, precio histórico y reporte
+  ---
+  duration_ms: 7.487103
+  type: 'test'
+  ...
+# Subtest: horario no se solapa ni puede invalidar una reserva
+ok 14 - horario no se solapa ni puede invalidar una reserva
+  ---
+  duration_ms: 5.509116
+  type: 'test'
+  ...
+# Subtest: servicio inactivo y fecha fuera de horario se rechazan
+ok 15 - servicio inactivo y fecha fuera de horario se rechazan
+  ---
+  duration_ms: 7.314161
+  type: 'test'
+  ...
+# Notificación fallida: SMTP simulado caído
+# Notificación fallida: SMTP simulado caído
+# Subtest: un fallo del correo no altera la reserva ni la cancelación
+ok 16 - un fallo del correo no altera la reserva ni la cancelación
+  ---
+  duration_ms: 7.590292
+  type: 'test'
+  ...
+# Subtest: rechaza identificador objeto, fecha inexistente y rango invertido
+ok 17 - rechaza identificador objeto, fecha inexistente y rango invertido
+  ---
+  duration_ms: 3.074116
+  type: 'test'
+  ...
+# Subtest: duración ocupa todos los bloques
+ok 18 - duración ocupa todos los bloques
+  ---
+  duration_ms: 1.32794
+  type: 'test'
+  ...
+# Subtest: rechaza inicio desalineado
+ok 19 - rechaza inicio desalineado
+  ---
+  duration_ms: 1.927101
+  type: 'test'
+  ...
+# Subtest: atendida no cambia
+ok 20 - atendida no cambia
+  ---
+  duration_ms: 0.209548
+  type: 'test'
+  ...
+# Subtest: cancelada no cambia
+ok 21 - cancelada no cambia
+  ---
+  duration_ms: 0.110929
+  type: 'test'
+  ...
+# Subtest: pendiente permite cambio
+ok 22 - pendiente permite cambio
+  ---
+  duration_ms: 0.285056
+  type: 'test'
+  ...
+# Subtest: precio negativo rechazado
+ok 23 - precio negativo rechazado
+  ---
+  duration_ms: 0.133767
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1216.54554
