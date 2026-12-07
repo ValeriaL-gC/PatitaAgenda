@@ -122,8 +122,6 @@ No sobrescribir un archivo .env que ya esté configurado.
 
 Contraseña común de demostración: Patita123!
 
-Estas cuentas son exclusivamente académicas y no deben
-utilizarse en producción.
 
 ### Cliente
 
