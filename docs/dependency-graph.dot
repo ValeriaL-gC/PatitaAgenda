@@ -1,0 +1,163 @@
+strict digraph "dependency-cruiser output"{
+    rankdir="LR" splines="true" overlap="false" nodesep="0.16" ranksep="0.18" fontname="Helvetica-bold" fontsize="9" style="rounded,bold,filled" fillcolor="#ffffff" compound="true"
+    node [shape="box" style="rounded, filled" height="0.2" color="black" fillcolor="#ffffcc" fontcolor="black" fontname="Helvetica" fontsize="9"]
+    edge [arrowhead="normal" arrowsize="0.6" penwidth="2.0" color="#00000033" fontname="Helvetica" fontsize="9"]
+
+    "crypto" [label=<crypto> tooltip="crypto" URL="https://nodejs.org/api/crypto.html" color="grey" fontcolor="grey"]
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/bcryptjs" {label="bcryptjs" "node_modules/bcryptjs/index.js" [label=<index.js> tooltip="index.js" URL="https://www.npmjs.com/package/bcryptjs" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } }
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/dotenv" {label="dotenv" "node_modules/dotenv/config.js" [label=<config.js> tooltip="config.js" URL="https://www.npmjs.com/package/dotenv" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } }
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/express" {label="express" "node_modules/express/index.js" [label=<index.js> tooltip="index.js" URL="https://www.npmjs.com/package/express" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } }
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/jsonwebtoken" {label="jsonwebtoken" "node_modules/jsonwebtoken/index.js" [label=<index.js> tooltip="index.js" URL="https://www.npmjs.com/package/jsonwebtoken" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } }
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/mongoose" {label="mongoose" "node_modules/mongoose/index.js" [label=<index.js> tooltip="index.js" URL="https://www.npmjs.com/package/mongoose" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } }
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/nodemailer" {label="nodemailer" subgraph "cluster_node_modules/nodemailer/lib" {label="lib" "node_modules/nodemailer/lib/nodemailer.js" [label=<nodemailer.js> tooltip="nodemailer.js" URL="https://www.npmjs.com/package/nodemailer" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } } }
+    subgraph "cluster_src" {label="src" "src/app.js" [label=<app.js> tooltip="app.js" URL="src/app.js" ] }
+    "src/app.js" -> "src/application/AdministrarServiciosHorariosService.js"
+    "src/app.js" -> "src/application/ColaSerial.js"
+    "src/app.js" -> "src/application/ConsultarReportesService.js"
+    "src/app.js" -> "src/application/ConsultarServiciosDisponibilidadService.js"
+    "src/app.js" -> "src/application/GestionarAgendaService.js"
+    "src/app.js" -> "src/application/GestionarMascotasService.js"
+    "src/app.js" -> "src/application/ModificarCancelarCitaService.js"
+    "src/app.js" -> "src/application/NotificarCitaService.js"
+    "src/app.js" -> "src/application/RegistrarAutenticarUsuariosService.js"
+    "src/app.js" -> "src/application/ReservarCitaService.js"
+    "src/app.js" -> "src/application/VerificarTurno.js"
+    "src/app.js" -> "src/presentation/AdministrarServiciosHorariosController.js"
+    "src/app.js" -> "src/presentation/administrarServiciosHorariosRoutes.js"
+    "src/app.js" -> "src/presentation/autenticar.js"
+    "src/app.js" -> "src/presentation/ConsultarReportesController.js"
+    "src/app.js" -> "src/presentation/consultarReportesRoutes.js"
+    "src/app.js" -> "src/presentation/ConsultarServiciosDisponibilidadController.js"
+    "src/app.js" -> "src/presentation/consultarServiciosDisponibilidadRoutes.js"
+    "src/app.js" -> "src/presentation/GestionarAgendaController.js"
+    "src/app.js" -> "src/presentation/gestionarAgendaRoutes.js"
+    "src/app.js" -> "src/presentation/GestionarMascotasController.js"
+    "src/app.js" -> "src/presentation/gestionarMascotasRoutes.js"
+    "src/app.js" -> "src/presentation/ModificarCancelarCitaController.js"
+    "src/app.js" -> "src/presentation/modificarCancelarCitaRoutes.js"
+    "src/app.js" -> "src/presentation/RegistrarAutenticarUsuariosController.js"
+    "src/app.js" -> "src/presentation/registrarAutenticarUsuariosRoutes.js"
+    "src/app.js" -> "src/presentation/ReservarCitaController.js"
+    "src/app.js" -> "src/presentation/reservarCitaRoutes.js"
+    "src/app.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/AdministrarServiciosHorariosService.js" [label=<AdministrarServiciosHorariosService.js> tooltip="AdministrarServiciosHorariosService.js" URL="src/application/AdministrarServiciosHorariosService.js" ] } }
+    "src/application/AdministrarServiciosHorariosService.js" -> "src/domain/horario.js"
+    "src/application/AdministrarServiciosHorariosService.js" -> "src/domain/servicio.js"
+    "src/application/AdministrarServiciosHorariosService.js" -> "src/domain/usuario.js"
+    "src/application/AdministrarServiciosHorariosService.js" -> "src/domain/validaciones.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/ColaSerial.js" [label=<ColaSerial.js> tooltip="ColaSerial.js" URL="src/application/ColaSerial.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/ConsultarReportesService.js" [label=<ConsultarReportesService.js> tooltip="ConsultarReportesService.js" URL="src/application/ConsultarReportesService.js" ] } }
+    "src/application/ConsultarReportesService.js" -> "src/domain/usuario.js"
+    "src/application/ConsultarReportesService.js" -> "src/domain/validaciones.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/ConsultarServiciosDisponibilidadService.js" [label=<ConsultarServiciosDisponibilidadService.js> tooltip="ConsultarServiciosDisponibilidadService.js" URL="src/application/ConsultarServiciosDisponibilidadService.js" ] } }
+    "src/application/ConsultarServiciosDisponibilidadService.js" -> "src/domain/cita.js"
+    "src/application/ConsultarServiciosDisponibilidadService.js" -> "src/domain/usuario.js"
+    "src/application/ConsultarServiciosDisponibilidadService.js" -> "src/domain/validaciones.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/GestionarAgendaService.js" [label=<GestionarAgendaService.js> tooltip="GestionarAgendaService.js" URL="src/application/GestionarAgendaService.js" ] } }
+    "src/application/GestionarAgendaService.js" -> "src/domain/cita.js"
+    "src/application/GestionarAgendaService.js" -> "src/domain/usuario.js"
+    "src/application/GestionarAgendaService.js" -> "src/domain/validaciones.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/GestionarMascotasService.js" [label=<GestionarMascotasService.js> tooltip="GestionarMascotasService.js" URL="src/application/GestionarMascotasService.js" ] } }
+    "src/application/GestionarMascotasService.js" -> "src/domain/usuario.js"
+    "src/application/GestionarMascotasService.js" -> "src/domain/validaciones.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/ModificarCancelarCitaService.js" [label=<ModificarCancelarCitaService.js> tooltip="ModificarCancelarCitaService.js" URL="src/application/ModificarCancelarCitaService.js" ] } }
+    "src/application/ModificarCancelarCitaService.js" -> "src/domain/cita.js"
+    "src/application/ModificarCancelarCitaService.js" -> "src/domain/usuario.js"
+    "src/application/ModificarCancelarCitaService.js" -> "src/domain/validaciones.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/NotificarCitaService.js" [label=<NotificarCitaService.js> tooltip="NotificarCitaService.js" URL="src/application/NotificarCitaService.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/RegistrarAutenticarUsuariosService.js" [label=<RegistrarAutenticarUsuariosService.js> tooltip="RegistrarAutenticarUsuariosService.js" URL="src/application/RegistrarAutenticarUsuariosService.js" ] } }
+    "src/application/RegistrarAutenticarUsuariosService.js" -> "src/domain/usuario.js"
+    "src/application/RegistrarAutenticarUsuariosService.js" -> "src/domain/validaciones.js"
+    "src/application/RegistrarAutenticarUsuariosService.js" -> "node_modules/bcryptjs/index.js" [penwidth="1.0"]
+    "src/application/RegistrarAutenticarUsuariosService.js" -> "crypto" [style="dashed" penwidth="1.0"]
+    "src/application/RegistrarAutenticarUsuariosService.js" -> "node_modules/jsonwebtoken/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/ReservarCitaService.js" [label=<ReservarCitaService.js> tooltip="ReservarCitaService.js" URL="src/application/ReservarCitaService.js" ] } }
+    "src/application/ReservarCitaService.js" -> "src/domain/usuario.js"
+    "src/application/ReservarCitaService.js" -> "src/domain/validaciones.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/VerificarTurno.js" [label=<VerificarTurno.js> tooltip="VerificarTurno.js" URL="src/application/VerificarTurno.js" ] } }
+    "src/application/VerificarTurno.js" -> "src/domain/cita.js"
+    "src/application/VerificarTurno.js" -> "src/domain/validaciones.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/cita.js" [label=<cita.js> tooltip="cita.js" URL="src/domain/cita.js" ] } }
+    "src/domain/cita.js" -> "src/domain/servicio.js"
+    "src/domain/cita.js" -> "src/domain/validaciones.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/horario.js" [label=<horario.js> tooltip="horario.js" URL="src/domain/horario.js" ] } }
+    "src/domain/horario.js" -> "src/domain/validaciones.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/servicio.js" [label=<servicio.js> tooltip="servicio.js" URL="src/domain/servicio.js" ] } }
+    "src/domain/servicio.js" -> "src/domain/validaciones.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/usuario.js" [label=<usuario.js> tooltip="usuario.js" URL="src/domain/usuario.js" ] } }
+    "src/domain/usuario.js" -> "src/domain/validaciones.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/validaciones.js" [label=<validaciones.js> tooltip="validaciones.js" URL="src/domain/validaciones.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/CitaRepository.js" [label=<CitaRepository.js> tooltip="CitaRepository.js" URL="src/persistence/CitaRepository.js" ] } }
+    "src/persistence/CitaRepository.js" -> "src/persistence/mongo.js"
+    "src/persistence/CitaRepository.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/GmailNotificador.js" [label=<GmailNotificador.js> tooltip="GmailNotificador.js" URL="src/persistence/GmailNotificador.js" ] } }
+    "src/persistence/GmailNotificador.js" -> "node_modules/nodemailer/lib/nodemailer.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/HorarioRepository.js" [label=<HorarioRepository.js> tooltip="HorarioRepository.js" URL="src/persistence/HorarioRepository.js" ] } }
+    "src/persistence/HorarioRepository.js" -> "src/persistence/mongo.js"
+    "src/persistence/HorarioRepository.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/MascotaRepository.js" [label=<MascotaRepository.js> tooltip="MascotaRepository.js" URL="src/persistence/MascotaRepository.js" ] } }
+    "src/persistence/MascotaRepository.js" -> "src/persistence/mongo.js"
+    "src/persistence/MascotaRepository.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/NotificacionRepository.js" [label=<NotificacionRepository.js> tooltip="NotificacionRepository.js" URL="src/persistence/NotificacionRepository.js" ] } }
+    "src/persistence/NotificacionRepository.js" -> "src/persistence/mongo.js"
+    "src/persistence/NotificacionRepository.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/ServicioRepository.js" [label=<ServicioRepository.js> tooltip="ServicioRepository.js" URL="src/persistence/ServicioRepository.js" ] } }
+    "src/persistence/ServicioRepository.js" -> "src/persistence/mongo.js"
+    "src/persistence/ServicioRepository.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/UsuarioRepository.js" [label=<UsuarioRepository.js> tooltip="UsuarioRepository.js" URL="src/persistence/UsuarioRepository.js" ] } }
+    "src/persistence/UsuarioRepository.js" -> "src/domain/usuario.js"
+    "src/persistence/UsuarioRepository.js" -> "src/persistence/mongo.js"
+    "src/persistence/UsuarioRepository.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/mongo.js" [label=<mongo.js> tooltip="mongo.js" URL="src/persistence/mongo.js" ] } }
+    "src/persistence/mongo.js" -> "src/domain/validaciones.js"
+    "src/persistence/mongo.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/AdministrarServiciosHorariosController.js" [label=<AdministrarServiciosHorariosController.js> tooltip="AdministrarServiciosHorariosController.js" URL="src/presentation/AdministrarServiciosHorariosController.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/ConsultarReportesController.js" [label=<ConsultarReportesController.js> tooltip="ConsultarReportesController.js" URL="src/presentation/ConsultarReportesController.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/ConsultarServiciosDisponibilidadController.js" [label=<ConsultarServiciosDisponibilidadController.js> tooltip="ConsultarServiciosDisponibilidadController.js" URL="src/presentation/ConsultarServiciosDisponibilidadController.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/GestionarAgendaController.js" [label=<GestionarAgendaController.js> tooltip="GestionarAgendaController.js" URL="src/presentation/GestionarAgendaController.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/GestionarMascotasController.js" [label=<GestionarMascotasController.js> tooltip="GestionarMascotasController.js" URL="src/presentation/GestionarMascotasController.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/ModificarCancelarCitaController.js" [label=<ModificarCancelarCitaController.js> tooltip="ModificarCancelarCitaController.js" URL="src/presentation/ModificarCancelarCitaController.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/RegistrarAutenticarUsuariosController.js" [label=<RegistrarAutenticarUsuariosController.js> tooltip="RegistrarAutenticarUsuariosController.js" URL="src/presentation/RegistrarAutenticarUsuariosController.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/ReservarCitaController.js" [label=<ReservarCitaController.js> tooltip="ReservarCitaController.js" URL="src/presentation/ReservarCitaController.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/administrarServiciosHorariosRoutes.js" [label=<administrarServiciosHorariosRoutes.js> tooltip="administrarServiciosHorariosRoutes.js" URL="src/presentation/administrarServiciosHorariosRoutes.js" ] } }
+    "src/presentation/administrarServiciosHorariosRoutes.js" -> "src/presentation/validarEntrada.js"
+    "src/presentation/administrarServiciosHorariosRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/autenticar.js" [label=<autenticar.js> tooltip="autenticar.js" URL="src/presentation/autenticar.js" ] } }
+    "src/presentation/autenticar.js" -> "src/domain/usuario.js"
+    "src/presentation/autenticar.js" -> "src/domain/validaciones.js"
+    "src/presentation/autenticar.js" -> "node_modules/jsonwebtoken/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/consultarReportesRoutes.js" [label=<consultarReportesRoutes.js> tooltip="consultarReportesRoutes.js" URL="src/presentation/consultarReportesRoutes.js" ] } }
+    "src/presentation/consultarReportesRoutes.js" -> "src/presentation/validarEntrada.js"
+    "src/presentation/consultarReportesRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/consultarServiciosDisponibilidadRoutes.js" [label=<consultarServiciosDisponibilidadRoutes.js> tooltip="consultarServiciosDisponibilidadRoutes.js" URL="src/presentation/consultarServiciosDisponibilidadRoutes.js" ] } }
+    "src/presentation/consultarServiciosDisponibilidadRoutes.js" -> "src/presentation/validarEntrada.js"
+    "src/presentation/consultarServiciosDisponibilidadRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/gestionarAgendaRoutes.js" [label=<gestionarAgendaRoutes.js> tooltip="gestionarAgendaRoutes.js" URL="src/presentation/gestionarAgendaRoutes.js" ] } }
+    "src/presentation/gestionarAgendaRoutes.js" -> "src/presentation/validarEntrada.js"
+    "src/presentation/gestionarAgendaRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/gestionarMascotasRoutes.js" [label=<gestionarMascotasRoutes.js> tooltip="gestionarMascotasRoutes.js" URL="src/presentation/gestionarMascotasRoutes.js" ] } }
+    "src/presentation/gestionarMascotasRoutes.js" -> "src/presentation/validarEntrada.js"
+    "src/presentation/gestionarMascotasRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/modificarCancelarCitaRoutes.js" [label=<modificarCancelarCitaRoutes.js> tooltip="modificarCancelarCitaRoutes.js" URL="src/presentation/modificarCancelarCitaRoutes.js" ] } }
+    "src/presentation/modificarCancelarCitaRoutes.js" -> "src/presentation/validarEntrada.js"
+    "src/presentation/modificarCancelarCitaRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/registrarAutenticarUsuariosRoutes.js" [label=<registrarAutenticarUsuariosRoutes.js> tooltip="registrarAutenticarUsuariosRoutes.js" URL="src/presentation/registrarAutenticarUsuariosRoutes.js" ] } }
+    "src/presentation/registrarAutenticarUsuariosRoutes.js" -> "src/presentation/validarEntrada.js"
+    "src/presentation/registrarAutenticarUsuariosRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/reservarCitaRoutes.js" [label=<reservarCitaRoutes.js> tooltip="reservarCitaRoutes.js" URL="src/presentation/reservarCitaRoutes.js" ] } }
+    "src/presentation/reservarCitaRoutes.js" -> "src/presentation/validarEntrada.js"
+    "src/presentation/reservarCitaRoutes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/validarEntrada.js" [label=<validarEntrada.js> tooltip="validarEntrada.js" URL="src/presentation/validarEntrada.js" ] } }
+    "src/presentation/validarEntrada.js" -> "src/domain/validaciones.js"
+    subgraph "cluster_src" {label="src" "src/server.js" [label=<server.js> tooltip="server.js" URL="src/server.js" ] }
+    "src/server.js" -> "src/app.js"
+    "src/server.js" -> "src/persistence/CitaRepository.js"
+    "src/server.js" -> "src/persistence/GmailNotificador.js"
+    "src/server.js" -> "src/persistence/HorarioRepository.js"
+    "src/server.js" -> "src/persistence/MascotaRepository.js"
+    "src/server.js" -> "src/persistence/NotificacionRepository.js"
+    "src/server.js" -> "src/persistence/ServicioRepository.js"
+    "src/server.js" -> "src/persistence/UsuarioRepository.js"
+    "src/server.js" -> "node_modules/dotenv/config.js" [penwidth="1.0"]
+    "src/server.js" -> "node_modules/mongoose/index.js" [penwidth="1.0"]
+}
